@@ -84,7 +84,7 @@ ul,ol{padding:0;list-style:none}
 .hero .kicker::after{content:"";width:28px;height:1px;background:var(--blue)}
 .hero .display{font-size:clamp(36px,4.3vw,66px)}
 .hero .kicker{font-size:13.5px;margin-bottom:22px}
-.hero .lede{margin-inline:auto;max-width:46ch;font-size:clamp(15.5px,1.15vw,17.5px);margin-top:22px}
+.hero .lede{margin-inline:auto;max-width:60ch;font-size:clamp(15.5px,1.15vw,17.5px);margin-top:22px}
 .hero .cta-row{margin-top:30px}
 .hero .btn{min-height:44px;padding:0 20px;font-size:14px}
 .hero .cta-row{justify-content:center}
