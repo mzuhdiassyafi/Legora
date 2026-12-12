@@ -18,11 +18,11 @@ const agents = [
 ];
 
 const levels = [
-  ['L0', 'Read-only assist', 'Search documents, summarise a matter', 'Source and access checks'],
-  ['L1', 'Prepare', 'Draft an email, task or chronology', 'AI-generated label, human review'],
-  ['L2', 'Execute low-risk', 'Tag documents, create tasks from templates', 'Pre-approved policy, reversible, audited'],
-  ['L3', 'External action', 'Send a message, share a file', 'Explicit approval with recipient and attachment preview'],
-  ['L4', 'Legal decision', 'Legal advice, filing, settlement, signature', 'Never autonomous. Attorney-led only.'],
+  ['L0', 'Read-only assist', 'Search documents, summarise a matter', 'y', 'n', 'n'],
+  ['L1', 'Prepare', 'Draft an email, task or chronology', 'n', 'y', 'If legal content'],
+  ['L2', 'Execute low-risk', 'Tag documents, create tasks from templates', 'Pre-approved policy', 'Audited, reversible', 'n'],
+  ['L3', 'External action', 'Send a message, share a file', 'n', 'Preview recipients', 'If sensitive or advice'],
+  ['L4', 'Legal decision', 'Legal advice, filing, settlement, signature', 'n', 'n', 'Attorney-led only'],
 ];
 
 const sec = [
@@ -147,14 +147,13 @@ $('#track').innerHTML = agents.map((a, i) => `
   </dl>
 </article>`).join('');
 
-$('#steps').innerHTML = levels.map((l, i) => `
-<div class="step${i === 4 ? ' stop' : ''}">
-  <span class="lv">${l[0]}</span>
-  <div class="bar" style="width:${60 + i * 10}%">
-    <h4>${l[1]}</h4>
-    <div><small>Example</small>${l[2]}</div>
-    <div><small>Required control</small>${l[3]}</div>
-  </div>
+const YES = '<svg class="ic-y" viewBox="0 0 20 20" role="img" aria-label="Yes"><circle cx="10" cy="10" r="10"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NO = '<svg class="ic-n" viewBox="0 0 20 20" role="img" aria-label="No"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const cell = (v, l) => `<span role="cell" data-l="${l}">${v === 'y' ? YES : v === 'n' ? NO : `<em>${v}</em>`}</span>`;
+$('#tbBody').innerHTML = levels.map((l, i) => `
+<div class="tr${i === 4 ? ' stop' : ''}" role="row">
+  <span role="rowheader" class="lvl"><b>${l[0]}</b><span><strong>${l[1]}</strong><small>${l[2]}</small></span></span>
+  ${cell(l[3], 'Agent acts alone')}${cell(l[4], 'Staff review')}${cell(l[5], 'Attorney approval')}
 </div>`).join('');
 
 $('#secList').innerHTML = sec.map(s => `<li><b>${s[0]}</b>${s[1]}</li>`).join('');
@@ -388,8 +387,10 @@ if (!reduce && hasGsap) {
   });
 
   /* autonomy steps */
-  gsap.from('.step .bar', {scaleX: .15, autoAlpha: 0, stagger: .12, duration: 1.5, ease, scrollTrigger: {trigger: '#steps', start: 'top 78%'}});
-  gsap.from('.step .lv', {x: -20, autoAlpha: 0, stagger: .12, duration: 1.1, ease, scrollTrigger: {trigger: '#steps', start: 'top 78%'}});
+  gsap.from('.tb-head > *', {y: 40, autoAlpha: 0, stagger: .1, duration: 1.3, ease, scrollTrigger: {trigger: '.tb-head', start: 'top 85%'}});
+  gsap.from('.tb .th', {autoAlpha: 0, y: 20, duration: 1, ease, scrollTrigger: {trigger: '.tb', start: 'top 82%'}});
+  gsap.from('#tbBody .tr', {y: 36, autoAlpha: 0, stagger: .11, duration: 1.2, ease, scrollTrigger: {trigger: '.tb', start: 'top 80%'}});
+  gsap.from('#tbBody .ic-y', {scale: 0, stagger: .05, duration: .8, ease: 'back.out(2.5)', transformOrigin: '50% 50%', scrollTrigger: {trigger: '.tb', start: 'top 70%'}});
 
   /* product */
   gsap.fromTo('#app', {rotateX: 22, scale: .88, y: 60}, {rotateX: 0, scale: 1, y: 0, ease: 'none',

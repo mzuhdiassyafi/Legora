@@ -133,13 +133,26 @@
 </section>
 
 <!-- AUTONOMY -->
-<section class="autonomy sec">
+<section class="autonomy sec" id="autonomy">
   <div class="wrap">
-    <div class="split-head">
+    <div class="tb-head">
+      <span class="chip-d">Autonomy levels</span>
       <h2 class="h2">Autonomy rises in steps, and stops before the law.</h2>
-      <p class="muted">Every action is assigned a level. The higher the impact, the stronger the control. Level four is never handed to an agent.</p>
+      <p class="muted">Every action an agent takes is assigned a level. The higher the impact, the stronger the control.</p>
     </div>
-    <div class="steps" id="steps"></div>
+    <div class="tb" role="table" aria-label="Who can act at each autonomy level">
+      <div class="tr th" role="row">
+        <span role="columnheader">Level and example</span>
+        <span role="columnheader">Agent acts alone</span>
+        <span role="columnheader">Staff review</span>
+        <span role="columnheader">Attorney approval</span>
+      </div>
+      <div class="tb-body" id="tbBody" role="rowgroup"></div>
+    </div>
+    <div class="tb-cards">
+      <div class="dcard rvl"><h3>Evidence-linked output</h3><p>Every fact cites its document, page and excerpt. Missing data is reported as not found, never guessed.</p></div>
+      <div class="dcard rvl"><h3>Approval binds to the payload</h3><p>Change a recipient, a line or an attachment after approval, and it needs approving again.</p></div>
+    </div>
   </div>
 </section>
 
