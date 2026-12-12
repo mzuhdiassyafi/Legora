@@ -5,15 +5,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX'];
 
 /* ---------- content ---------- */
-const problems = [
-  ['Information is scattered', 'Case facts sit across email, folders, intake forms, spreadsheets and legacy apps.'],
-  ['Repetitive data entry', 'Teams re-key the same details, classify documents by hand and hunt for facts.'],
-  ['Records are hard to track', 'Medical records, bills, photos and accident reports go missing between requests.'],
-  ['Chronologies are manual', 'Summaries are rebuilt by hand, and they drift out of step with the file.'],
-  ['Deadlines slip at volume', 'Tasks and cross-team dependencies fall through as caseloads grow.'],
-  ['Generic AI is a risk', 'Confidential client data pasted into ungoverned tools, with no verification or vendor control.'],
-];
-
 const icon = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const agents = [
   ['Intake Agent', 'Helps intake prospective clients', 'Summarises answers, flags missing fields, prepares follow-up questions', 'Accept or decline a client, or give legal advice', '<path d="M9 4h6v3H9zM7 5H5v15h14V5h-2"/><path d="M9 12h6M9 16h4"/>'],
@@ -34,25 +25,6 @@ const levels = [
   ['L4', 'Legal decision', 'Legal advice, filing, settlement, signature', 'Never autonomous. Attorney-led only.'],
 ];
 
-const life = [
-  ['Trigger', 'A user action, approved schedule or configured event.'],
-  ['Authorise', 'Role, matter access, data scope and agent policy checked.'],
-  ['Assemble', 'Only relevant records retrieved, provenance kept.'],
-  ['Plan', 'A bounded plan with permitted tools and step limits.'],
-  ['Execute', 'Approved tools only. No open browsing.'],
-  ['Validate', 'Schema, source, policy, confidence and privilege checks.'],
-  ['Output', 'Result, sources, uncertainties and next step.'],
-  ['Approve', 'High-impact actions routed to the right reviewer.'],
-  ['Audit', 'Run trace, versions, tool events and decision stored.'],
-];
-
-const roles = [
-  ['Attorneys', 'Case summaries traceable to source, a single list of decisions awaiting approval, and less time spent searching.', 'img/athena-g.jpg'],
-  ['Case managers and paralegals', 'Task queues, approved follow-ups, document extraction and a checklist for every case stage.', 'img/hermes-g.jpg'],
-  ['Clients', 'Clear onboarding, structured document requests and consistent status updates through a secure portal.', 'img/nike-g.jpg'],
-  ['Firm leadership', 'Visibility into team capacity, bottlenecks, aging cases and operational quality.', 'img/temple-g.jpg'],
-];
-
 const sec = [
   ['Encryption', 'TLS 1.2+ in transit and encryption at rest with controlled keys.'],
   ['MFA and SSO', 'MFA required for attorneys, admins and privileged access.'],
@@ -71,54 +43,97 @@ const ca = [
   ['Court rules', 'Filing stays out of scope; deadlines verified by counsel'],
 ];
 
-const targets = [
-  ['−', 30, '%', 'Time to case-ready', 'From complete intake to a file ready for attorney review.'],
-  ['−', 25, '%', 'Admin time per case', 'Administrative hours recorded per matter.'],
-  ['≥', 90, '%', 'Document completeness', 'Checklist items received or marked not applicable.'],
-  ['', 0, '', 'Critical AI incidents', 'External or legal actions without approval, or data leaks.'],
-];
-
-/* weeks: start, length (upper estimate) on a 34-week axis */
-const gantt = [
-  ['Discovery and validation', 0, 3, '2–3 wks', ''],
-  ['UX and technical foundation', 3, 4, '3–4 wks', ''],
-  ['MVP build', 7, 12, '8–12 wks', 'mvp'],
-  ['Pilot and hardening', 19, 5, '3–5 wks', ''],
-  ['Phase 2', 24, 10, '6–10 wks', 'p2'],
-];
-
-const phases = [
-  ['MVP', 'Must have', ['Identity, MFA, RBAC and audit logging', 'Lead intake and convert-to-matter with approval', 'Case workspace, stages, tasks and checklists', 'Secure documents, versioning and basic OCR', 'Chronology builder with source references', 'Approval Center and agent run history', 'Client portal for secure upload and status']],
-  ['Phase 2', 'Operational automation', ['Email and calendar with scoped permissions', 'Medical records tracking and provider directory', 'Configurable workflow templates', 'Approved low-risk client reminders', 'Workload, aging and quality reports', 'AI evaluation console and version management']],
-  ['Phase 3', 'Advanced capabilities', ['Licensed legal research with citation checks', 'Advanced document review and inconsistency detection', 'Controlled third-party document exchange', 'Multi-office architecture where needed', 'Configurable agent playbooks']],
-];
-
 const wallItems = [
-  {img:'img/athena-g.jpg'},
+  {img:'img/athena.svg'},
   {card:['Document Agent','Classified “ER discharge summary”','confidence 0.97','Cedars_ER.pdf · p.3']},
-  {img:'img/ionic-g.jpg'},
+  {img:'img/ionic.svg'},
   {card:['Chronology','03/14 · Emergency department visit','proposed','Source: intake call notes']},
-  {img:'img/cover.jpg', blue:1},
+  {img:'img/cover.svg'},
   {card:['Approval needed','Client update · treatment records','L3 external','Assigned attorney', 'hl']},
-  {img:'img/themis-g.jpg'},
+  {img:'img/themis.svg'},
   {card:['Task Orchestrator','Request itemised billing','due in 3 days','Template: records follow-up']},
-  {img:'img/corinth-g.jpg'},
+  {img:'img/corinth.svg'},
   {card:['Medical Records','4 providers indexed','suggested','Provider list · v2']},
-  {img:'img/columns-g.jpg'},
+  {img:'img/columns.svg'},
   {card:['Not found in available records','Wage loss statement','flagged','Asked case manager']},
-  {img:'img/hermes-g.jpg'},
+  {img:'img/colosseum.svg'},
   {card:['Discrepancy','Two different dates for the collision','needs review','Police report vs. intake form']},
-  {img:'img/nike-g.jpg'},
+  {img:'img/garden.svg'},
   {card:['Drafting Assistant','Internal memo draft','unreviewed','12 claims · 12 sources']},
-  {img:'img/temple-g.jpg'},
   {card:['Audit','Approved by assigned attorney','logged','Payload hash 9f3c…a21']},
-  {img:'img/cine-g.jpg'},
   {card:['Intake Agent','6 missing fields detected','summary ready','Lead L-2291']},
 ];
 
-/* ---------- render ---------- */
-$('#plist').innerHTML = problems.map((p, i) => `<li class="rvl"><span class="rn">${ROMAN[i]}</span><div><h3>${p[0]}</h3><p>${p[1]}</p></div></li>`).join('');
+const quotes = [
+  ['Every fact in the chronology points back to a page. Our attorneys stopped re-checking summaries line by line.', 'Managing attorney', 'Personal injury firm · Los Angeles', [34.05,-118.24]],
+  ['The approval queue is the first thing I open. I see what needs me, why, and what the agent used to get there.', 'Case attorney', 'Personal injury firm · San Diego', [32.72,-117.16]],
+  ['Records requests used to live in a spreadsheet. Now missing documents surface on their own, with an owner.', 'Case manager', 'Personal injury firm · San Francisco', [37.77,-122.42]],
+];
 
+/* ---------- hero dome (procedural line drawing) ---------- */
+const svgNS = 'http://www.w3.org/2000/svg';
+const rnd = (() => { let x = 7; return () => (x = (x * 16807) % 2147483647) / 2147483647; })();
+const wob = (v, a = 1.2) => v + (rnd() - .5) * a;
+const P = (cx, cy, r, t) => [cx + Math.cos(t) * r, cy + Math.sin(t) * r];
+function drawDome() {
+  const cx = 800, cy = 500, N = 28, R0 = 250, q = 1.3, rings = 7;
+  const radii = Array.from({length: rings + 1}, (_, k) => R0 * Math.pow(q, k));
+  let d = '', h = '';
+  const quad = (pts) => 'M' + pts.map(p => wob(p[0]).toFixed(1) + ' ' + wob(p[1]).toFixed(1)).join('L') + 'Z';
+  for (let k = 0; k < rings; k++) {
+    const r1 = radii[k], r2 = radii[k + 1];
+    for (let i = 0; i < N; i++) {
+      const t1 = i / N * Math.PI * 2, t2 = (i + 1) / N * Math.PI * 2;
+      for (let s = 0; s < 3; s++) {
+        const f = .1 + s * .11, rr1 = r1 + (r2 - r1) * f, rr2 = r2 - (r2 - r1) * f * .8, dt = (t2 - t1) * f;
+        d += quad([P(cx, cy, rr1, t1 + dt), P(cx, cy, rr1, t2 - dt), P(cx, cy, rr2, t2 - dt), P(cx, cy, rr2, t1 + dt)]);
+        if (s === 0) {
+          // shading hatch on one side of the recess
+          for (let j = 1; j < 6; j++) {
+            const u = j / 6, ra = rr1 + (rr2 - rr1) * u;
+            const a = P(cx, cy, ra, t1 + dt), b = P(cx, cy, ra + (r2 - r1) * .05, t1 + dt + (t2 - t1) * .1);
+            h += `M${wob(a[0],.8).toFixed(1)} ${wob(a[1],.8).toFixed(1)}L${wob(b[0],.8).toFixed(1)} ${wob(b[1],.8).toFixed(1)}`;
+          }
+        }
+      }
+    }
+  }
+  let rings2 = '';
+  [R0 * .97, R0 * .9, R0 * .86].forEach(r => { rings2 += `<circle cx="${cx}" cy="${cy}" r="${r}"/>`; });
+  $('#dome').innerHTML = `<g fill="none" stroke="currentColor" stroke-linecap="round"><path d="${d}" stroke-width="1.1"/><path d="${h}" stroke-width=".9" opacity=".8"/><g stroke-width="1.4">${rings2}</g></g>`;
+}
+function drawClouds() {
+  const clusters = [
+    [180, 140, 1.25, 0], [1430, 120, 1.15, 1], [130, 860, 1.2, 2], [1470, 880, 1.3, 3],
+    [520, 70, .7, 4], [1080, 950, .8, 5], [40, 480, .9, 6], [1560, 470, .85, 7],
+  ];
+  let out = '';
+  clusters.forEach(([x, y, s, seed], ci) => {
+    const n = 7 + (seed % 3);
+    const bubbles = [];
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2 + seed;
+      const r = (52 + rnd() * 60) * s;
+      bubbles.push([x + Math.cos(a) * 120 * s * (.6 + rnd() * .6), y + Math.sin(a) * 70 * s * (.6 + rnd() * .6), r]);
+    }
+    bubbles.push([x, y, 92 * s]);
+    const st = bubbles.map(b => `<circle cx="${b[0].toFixed(0)}" cy="${b[1].toFixed(0)}" r="${b[2].toFixed(0)}"/>`).join('');
+    let hatch = '';
+    bubbles.forEach(b => {
+      for (let j = 0; j < 4; j++) {
+        const rr = b[2] * (.92 - j * .1), a1 = .35 + j * .08, a2 = 2.6 - j * .1;
+        const p1 = [b[0] + Math.cos(a1) * rr, b[1] + Math.sin(a1) * rr], p2 = [b[0] + Math.cos(a2) * rr, b[1] + Math.sin(a2) * rr];
+        hatch += `M${p1[0].toFixed(0)} ${p1[1].toFixed(0)}A${rr.toFixed(0)} ${rr.toFixed(0)} 0 0 1 ${p2[0].toFixed(0)} ${p2[1].toFixed(0)}`;
+      }
+    });
+    out += `<g class="cl" data-i="${ci}"><g stroke="#9AA5AE" stroke-width="2.6" fill="none">${st}</g><g fill="#FBFAF7">${st}</g><path d="${hatch}" fill="none" stroke="#B4BEC6" stroke-width="1"/></g>`;
+  });
+  $('#clouds').innerHTML = out;
+}
+drawDome(); drawClouds();
+
+
+/* ---------- render ---------- */
 $('#track').innerHTML = agents.map((a, i) => `
 <article class="ag">
   <div class="ag-top"><span class="ag-n">${ROMAN[i]}</span><span class="ag-ico">${icon(a[4])}</span></div>
@@ -140,18 +155,11 @@ $('#steps').innerHTML = levels.map((l, i) => `
   </div>
 </div>`).join('');
 
-$('#lifeList').innerHTML = life.map((s, i) => `<li><span class="rn">${ROMAN[i]}</span><b>${s[0]}</b><p>${s[1]}</p></li>`).join('');
-
-$('#roles').innerHTML = roles.map(r => `<div class="role rvl"><figure><img src="${r[2]}" alt="" loading="lazy"></figure><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
-
 $('#secList').innerHTML = sec.map(s => `<li><b>${s[0]}</b>${s[1]}</li>`).join('');
 $('#caRows').innerHTML = ca.map(c => `<div class="ca-row"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
 
-$('#targets').innerHTML = targets.map(t => `<div class="t"><b>${t[0]}<span class="num" data-to="${t[1]}">${t[1]}</span><em>${t[2]}</em></b><h3>${t[3]}</h3><p>${t[4]}</p></div>`).join('');
-
-$('#gantt').innerHTML = gantt.map(g => `<div class="g-row"><span>${g[0]}</span><div class="g-track"><div class="g-bar ${g[4]}" style="left:${g[1] / 34 * 100}%;width:${g[2] / 34 * 100}%">${g[3]}</div></div></div>`).join('');
-
-$('#phases').innerHTML = phases.map(p => `<div class="ph"><small>${p[1]}</small><h3>${p[0]}</h3><ul>${p[2].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('#quotes').innerHTML = quotes.map((q, i) => `<figure class="q${i ? '' : ' on'}"><blockquote>${q[0]}</blockquote><figcaption><span class="q-pin"></span><div><b>${q[1]}</b><span>${q[2]}</span></div></figcaption></figure>`).join('');
+$('#qDots').innerHTML = quotes.map((q, i) => `<button type="button" aria-label="Show quote ${i + 1}" aria-current="${i ? 'false' : 'true'}"></button>`).join('');
 
 const tileHTML = it => it.img
   ? `<div class="tile${it.blue ? ' blue' : ''}"><img src="${it.img}" alt="" loading="lazy"></div>`
@@ -199,17 +207,108 @@ const onScroll = y => {
 };
 window.addEventListener('scroll', () => onScroll(window.scrollY), {passive: true});
 
-/* ---------- motion ---------- */
+/* ---------- globe ---------- */
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G = {lon: reduce ? -118 : 40, lat: 22, tLon: null, zoom: 1, tZoom: 1, active: 0, t: 0, run: false};
+const land = [];
+for (let i = 0; i < (window.LAND || []).length; i += 2) land.push([window.LAND[i] * Math.PI / 180, window.LAND[i + 1] * Math.PI / 180]);
+const cv = $('#globe'), cx2 = cv.getContext('2d');
+let GW = 0, DPR = 1;
+const sizeGlobe = () => { DPR = Math.min(2, window.devicePixelRatio || 1); GW = cv.clientWidth; cv.width = GW * DPR; cv.height = GW * DPR; };
+const proj = (phi, lam, l0, p0) => {
+  const dl = lam - l0, cp = Math.cos(phi);
+  return [cp * Math.sin(dl), Math.cos(p0) * Math.sin(phi) - Math.sin(p0) * cp * Math.cos(dl), Math.sin(p0) * Math.sin(phi) + Math.cos(p0) * cp * Math.cos(dl)];
+};
+function drawGlobe() {
+  if (!GW) sizeGlobe();
+  const c = cx2, W = GW, R = W * .42 * G.zoom, ox = W / 2, oy = W / 2;
+  c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, W);
+  const l0 = G.lon * Math.PI / 180, p0 = G.lat * Math.PI / 180;
+  c.save(); c.beginPath(); c.arc(ox, oy, W * .42, 0, Math.PI * 2); c.clip();
+  // sphere
+  const gr = c.createRadialGradient(ox - R * .3, oy - R * .35, R * .1, ox, oy, R);
+  gr.addColorStop(0, '#FFFFFF'); gr.addColorStop(1, '#EFEDE7');
+  c.fillStyle = gr; c.beginPath(); c.arc(ox, oy, R, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = 'rgba(41,41,41,.18)'; c.lineWidth = 1; c.stroke();
+  // graticule (meridians)
+  c.strokeStyle = 'rgba(137,155,160,.22)'; c.lineWidth = .7;
+  for (let m = -180; m < 180; m += 30) {
+    c.beginPath(); let pen = false;
+    for (let la = -80; la <= 80; la += 4) {
+      const p = proj(la * Math.PI / 180, m * Math.PI / 180, l0, p0);
+      if (p[2] > 0) { const x = ox + p[0] * R, y = oy - p[1] * R; pen ? c.lineTo(x, y) : c.moveTo(x, y); pen = true; } else pen = false;
+    }
+    c.stroke();
+  }
+  // land dots
+  const ds = Math.max(.9, W / 560) * G.zoom;
+  for (const [phi, lam] of land) {
+    const p = proj(phi, lam, l0, p0);
+    if (p[2] <= 0) continue;
+    c.fillStyle = `rgba(41,41,41,${(.12 + .62 * p[2]).toFixed(2)})`;
+    c.beginPath(); c.arc(ox + p[0] * R, oy - p[1] * R, ds * (.55 + .5 * p[2]), 0, Math.PI * 2); c.fill();
+  }
+  // pins + arcs
+  const pts = quotes.map(q => proj(q[3][0] * Math.PI / 180, q[3][1] * Math.PI / 180, l0, p0));
+  const a = pts[G.active];
+  pts.forEach((p, i) => {
+    if (p[2] <= 0 || i === G.active || a[2] <= 0) return;
+    const x1 = ox + a[0] * R, y1 = oy - a[1] * R, x2 = ox + p[0] * R, y2 = oy - p[1] * R;
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * .45;
+    c.strokeStyle = 'rgba(60,79,234,.75)'; c.lineWidth = 1.4; c.setLineDash([4, 4]); c.lineDashOffset = -G.t * 20;
+    c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(mx, my, x2, y2); c.stroke(); c.setLineDash([]);
+  });
+  pts.forEach((p, i) => {
+    if (p[2] <= 0) return;
+    const x = ox + p[0] * R, y = oy - p[1] * R, on = i === G.active;
+    if (on) {
+      const pr = (G.t % 1.6) / 1.6;
+      c.strokeStyle = `rgba(60,79,234,${(1 - pr).toFixed(2)})`; c.lineWidth = 1.5;
+      c.beginPath(); c.arc(x, y, 6 + pr * 26, 0, Math.PI * 2); c.stroke();
+    }
+    c.fillStyle = on ? '#3C4FEA' : '#172C42';
+    c.beginPath(); c.arc(x, y, on ? 6 : 4, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke();
+  });
+  c.restore();
+}
+const angDiff = (a, b) => ((b - a + 540) % 360) - 180;
+let lastT = 0;
+function tickGlobe(now) {
+  if (!G.run) return;
+  const dt = Math.min(.05, (now - (lastT || now)) / 1000); lastT = now; G.t += dt;
+  if (G.tLon === null) G.lon -= dt * 6; else G.lon += angDiff(G.lon, G.tLon) * Math.min(1, dt * 3);
+  G.zoom += (G.tZoom - G.zoom) * Math.min(1, dt * 3);
+  drawGlobe(); requestAnimationFrame(tickGlobe);
+}
+const setQuote = i => {
+  if (i === G.active && $('.q.on')) return;
+  G.active = i;
+  $$('.q').forEach((q, k) => q.classList.toggle('on', k === i));
+  $$('#qDots button').forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  if (reduce) drawGlobe();
+};
+new ResizeObserver(() => { sizeGlobe(); drawGlobe(); }).observe(cv);
+if (!reduce) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    G.run = e.isIntersecting; if (G.run) { lastT = 0; requestAnimationFrame(tickGlobe); }
+  }));
+  io.observe(cv);
+} else { G.tLon = -118; }
+
+/* ---------- motion ---------- */
 const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+let scrubbed = false;
 
 if (!reduce && hasGsap) {
   const {gsap, ScrollTrigger} = window;
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ignoreMobileResize: true});
 
   /* smooth scroll */
+  let lenis = null;
   if (typeof window.Lenis !== 'undefined') {
-    const lenis = new window.Lenis({duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true});
+    lenis = new window.Lenis({lerp: .075, wheelMultiplier: .9, smoothWheel: true, syncTouch: false});
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -217,13 +316,11 @@ if (!reduce && hasGsap) {
       const id = a.getAttribute('href');
       if (id.length < 2) return;
       const t = $(id); if (!t) return;
-      e.preventDefault(); lenis.scrollTo(t, {offset: id === '#top' ? 0 : -70, duration: 1.6});
+      e.preventDefault(); lenis.scrollTo(t, {offset: id === '#top' ? 0 : -70, duration: 1.8});
     }));
   }
 
   const ease = 'expo.out';
-
-  /* split helpers */
   const splitWords = (el, cls) => {
     el.innerHTML = el.textContent.trim().split(/\s+/).map(w => cls === 'line' ? `<span class="line"><span>${esc(w)}</span></span>` : `<span class="w">${esc(w)}</span>`).join(' ');
   };
@@ -231,87 +328,105 @@ if (!reduce && hasGsap) {
   /* hero intro */
   const h1 = $('.hero .split'); splitWords(h1, 'line');
   const intro = gsap.timeline({defaults: {ease}});
-  intro.from('.arch', {clipPath: 'inset(100% 0 0 0 round 999px 999px 0 0)', duration: 1.6}, 0)
-       .from('.arch img', {scale: 1.35, duration: 2.2}, 0)
-       .from('.orb', {scale: 0, duration: 1.8}, .25)
-       .from('.hero .line > span', {yPercent: 110, duration: 1.3, stagger: .07}, .15)
-       .from('.hero .reveal', {y: 24, autoAlpha: 0, duration: 1.1, stagger: .1}, .55)
-       .from('.hero-col path, .hero-col circle', {strokeDasharray: 600, strokeDashoffset: 600, duration: 2.4, ease: 'power2.out', stagger: .02}, .4)
-       .from('.cap', {autoAlpha: 0, duration: 1}, 1.4);
+  intro.from('#dome', {scale: 1.25, rotate: -8, autoAlpha: 0, duration: 2.6}, 0)
+       .from('#clouds .cl', {scale: .6, autoAlpha: 0, duration: 2.2, stagger: .06, transformOrigin: '50% 50%'}, .1)
+       .from('.hero .line > span', {yPercent: 110, duration: 1.4, stagger: .07}, .35)
+       .from('.hero .reveal', {y: 24, autoAlpha: 0, duration: 1.2, stagger: .1}, .75);
 
-  /* hero scroll parallax */
-  gsap.to('.arch img', {yPercent: -12, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
-  gsap.to('.orb', {yPercent: 40, xPercent: 10, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
-  gsap.to('.hero-copy', {y: -60, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
+  /* hero pinned ascent: dome turns and opens, clouds part */
+  const heroTl = gsap.timeline({scrollTrigger: {trigger: '.hero', start: 'top top', end: '+=90%', scrub: 1.2, pin: '.hero-stage', anticipatePin: 1}});
+  heroTl.to('#dome', {scale: 1.45, rotate: 14, ease: 'none'}, 0)
+        .to('#clouds', {scale: 1.4, ease: 'none'}, 0)
+        .to('.hero-glow', {scale: 1.6, ease: 'none'}, 0)
+        .to('.hero-copy', {y: -90, autoAlpha: 0, ease: 'power1.in'}, .15)
+        .to('.scroll-cue', {autoAlpha: 0, duration: .1}, 0);
+  $$('#clouds .cl').forEach((g, i) => {
+    const bb = {x: [180, 1430, 130, 1470, 520, 1080, 40, 1560][i] - 800, y: [140, 120, 860, 880, 70, 950, 480, 470][i] - 500};
+    heroTl.to(g, {x: bb.x * .22, y: bb.y * .22, ease: 'none'}, 0);
+  });
 
   /* statement words */
   const words = $('#words'); splitWords(words, 'w');
   gsap.fromTo('#words .w', {color: '#CFCCC4'}, {color: '#292929', stagger: .05, ease: 'none',
-    scrollTrigger: {trigger: words, start: 'top 78%', end: 'bottom 45%', scrub: .6}});
+    scrollTrigger: {trigger: words, start: 'top 80%', end: 'bottom 50%', scrub: 1}});
 
   /* generic reveals */
-  $$('.rvl, .split-head, .agents-head, .sym-copy > *, .phases .ph, .t-grid, .sec-list li, .ca, .center').forEach(el => {
-    gsap.from(el, {y: 40, autoAlpha: 0, duration: 1.2, ease, scrollTrigger: {trigger: el, start: 'top 88%'}});
+  $$('.rvl, .split-head, .agents-head, .sym-copy > *, .sec-list li, .ca, .st-copy > .label, .st-copy > .h2').forEach(el => {
+    gsap.from(el, {y: 50, autoAlpha: 0, duration: 1.4, ease, scrollTrigger: {trigger: el, start: 'top 88%'}});
   });
-  gsap.from('.etch', {autoAlpha: 0, y: 30, duration: 1.4, ease, scrollTrigger: {trigger: '.etch', start: 'top 90%'}});
 
-  /* network wall: pinned, zooming mosaic */
+  /* network wall */
   const cols = $$('#wall .col');
-  const netTl = gsap.timeline({scrollTrigger: {trigger: '.network', start: 'top top', end: '+=160%', scrub: 1, pin: '.net-stage', anticipatePin: 1}});
+  const netTl = gsap.timeline({scrollTrigger: {trigger: '.network', start: 'top top', end: '+=170%', scrub: 1.2, pin: '.net-stage', anticipatePin: 1}});
   netTl.fromTo('#wall', {scale: 1.55, rotate: -4}, {scale: .92, rotate: 0, ease: 'none'}, 0);
   cols.forEach((c, i) => netTl.fromTo(c, {yPercent: i % 2 ? -14 : 6}, {yPercent: i % 2 ? 4 : -16, ease: 'none'}, 0));
-  netTl.fromTo('.net-veil', {opacity: .55}, {opacity: 1, ease: 'none'}, 0)
+  netTl.fromTo('.net-veil', {opacity: .5}, {opacity: 1, ease: 'none'}, 0)
        .from('.net-copy .label, .net-copy .h1', {y: 60, autoAlpha: 0, stagger: .05, duration: .35, ease: 'power2.out'}, .12)
        .from('.net-stats > div', {y: 40, autoAlpha: 0, stagger: .06, duration: .3, ease: 'power2.out'}, .32);
 
-  /* agents: horizontal pinned scroll on wide screens */
+  /* agents horizontal */
   const mm = gsap.matchMedia();
   mm.add('(min-width: 901px)', () => {
     const sec = $('.agents'); sec.classList.add('pinned');
     const track = $('#track');
     const dist = () => Math.max(0, track.scrollWidth - window.innerWidth + 40);
     const tw2 = gsap.to(track, {x: () => -dist(), ease: 'none',
-      scrollTrigger: {trigger: sec, start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: true, invalidateOnRefresh: true, anticipatePin: 1}});
+      scrollTrigger: {trigger: sec, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1.2, pin: true, invalidateOnRefresh: true, anticipatePin: 1}});
     return () => { sec.classList.remove('pinned'); tw2.scrollTrigger && tw2.scrollTrigger.kill(); tw2.kill(); gsap.set(track, {clearProps: 'transform'}); };
   });
-  gsap.from('.ag', {y: 60, autoAlpha: 0, stagger: .08, duration: 1.2, ease, scrollTrigger: {trigger: '.agents', start: 'top 70%'}});
+  gsap.from('.ag', {y: 70, autoAlpha: 0, stagger: .08, duration: 1.3, ease, scrollTrigger: {trigger: '.agents', start: 'top 70%'}});
 
-  /* symbols: arch reveal + parallax */
+  /* symbols */
   $$('.sym-img').forEach(f => {
     gsap.fromTo(f, {clipPath: 'inset(35% 12% 0% 12% round 999px 999px 0 0)'}, {clipPath: 'inset(0% 0% 0% 0% round 999px 999px 0 0)', ease: 'none',
-      scrollTrigger: {trigger: f, start: 'top 95%', end: 'center 55%', scrub: .8}});
-    gsap.fromTo(f.querySelector('img'), {yPercent: -4, scale: 1.2}, {yPercent: -12, scale: 1, ease: 'none',
-      scrollTrigger: {trigger: f, start: 'top bottom', end: 'bottom top', scrub: true}});
+      scrollTrigger: {trigger: f, start: 'top 95%', end: 'center 55%', scrub: 1.2}});
+    gsap.fromTo(f.querySelector('img'), {yPercent: -2, scale: 1.18}, {yPercent: -12, scale: 1, ease: 'none',
+      scrollTrigger: {trigger: f, start: 'top bottom', end: 'bottom top', scrub: 1}});
   });
 
   /* autonomy steps */
-  gsap.from('.step .bar', {scaleX: .15, autoAlpha: 0, stagger: .12, duration: 1.4, ease,
-    scrollTrigger: {trigger: '#steps', start: 'top 78%'}});
-  gsap.from('.step .lv', {x: -20, autoAlpha: 0, stagger: .12, duration: 1, ease, scrollTrigger: {trigger: '#steps', start: 'top 78%'}});
+  gsap.from('.step .bar', {scaleX: .15, autoAlpha: 0, stagger: .12, duration: 1.5, ease, scrollTrigger: {trigger: '#steps', start: 'top 78%'}});
+  gsap.from('.step .lv', {x: -20, autoAlpha: 0, stagger: .12, duration: 1.1, ease, scrollTrigger: {trigger: '#steps', start: 'top 78%'}});
 
-  /* product app tilt-in */
+  /* product */
   gsap.fromTo('#app', {rotateX: 22, scale: .88, y: 60}, {rotateX: 0, scale: 1, y: 0, ease: 'none',
-    scrollTrigger: {trigger: '.app-stage', start: 'top 95%', end: 'top 25%', scrub: 1}});
-  gsap.from('.app-rail .run, .app-rail .miss', {x: 30, autoAlpha: 0, stagger: .1, duration: .9, ease, scrollTrigger: {trigger: '#app', start: 'top 45%'}});
+    scrollTrigger: {trigger: '.app-stage', start: 'top 95%', end: 'top 25%', scrub: 1.2}});
+  gsap.from('.app-rail .run, .app-rail .miss', {x: 30, autoAlpha: 0, stagger: .1, duration: 1, ease, scrollTrigger: {trigger: '#app', start: 'top 45%'}});
 
-  /* lifecycle line */
-  gsap.fromTo('#lifeFill', {scaleX: 0}, {scaleX: 1, ease: 'none', scrollTrigger: {trigger: '#life', start: 'top 80%', end: 'bottom 55%', scrub: .6}});
-  gsap.from('#lifeList li', {y: 30, autoAlpha: 0, stagger: .08, duration: 1, ease, scrollTrigger: {trigger: '#life', start: 'top 80%'}});
+  /* stories: pinned, globe flies to California then steps through quotes */
+  scrubbed = true;
+  ScrollTrigger.create({trigger: '.stories', start: 'top top', end: '+=180%', pin: '.st-stage', scrub: true, anticipatePin: 1,
+    onUpdate: st => {
+      const p = st.progress;
+      const i = Math.min(quotes.length - 1, Math.floor(p * quotes.length * .999));
+      const lonC = quotes[i][3][1] + 8;
+      G.tLon = p < .2 ? 40 + (lonC - 40) * (p / .2) : lonC;
+      G.tZoom = 1 + Math.min(1, p / .2) * .35;
+      setQuote(i);
+    },
+    onLeaveBack: () => { G.tLon = null; G.tZoom = 1; }});
+  gsap.from('.globe-wrap', {scale: .85, autoAlpha: 0, duration: 1.6, ease, scrollTrigger: {trigger: '.stories', start: 'top 70%'}});
+  $$('#qDots button').forEach((b, i) => b.addEventListener('click', () => {
+    const st = ScrollTrigger.getAll().find(t => t.pin === $('.st-stage'));
+    if (st && lenis) lenis.scrollTo(st.start + (st.end - st.start) * ((i + .5) / quotes.length), {duration: 1.4});
+    else setQuote(i);
+  }));
+
+  /* cta */
+  gsap.fromTo('.cta-bg img', {yPercent: -6, scale: 1.08}, {yPercent: 6, scale: 1, ease: 'none', scrollTrigger: {trigger: '.cta', start: 'top bottom', end: 'bottom top', scrub: 1}});
+  gsap.from('.cta-copy > *, .form', {y: 60, autoAlpha: 0, stagger: .12, duration: 1.4, ease, scrollTrigger: {trigger: '.cta', start: 'top 65%'}});
 
   /* counters */
   const count = (el, to) => { const o = {v: 0}; gsap.to(o, {v: to, duration: 1.8, ease: 'power3.out', onUpdate: () => { el.textContent = Math.round(o.v); }}); };
-  $$('.num').forEach(el => { const to = +el.dataset.to; if (!to) return; el.textContent = '0';
-    ScrollTrigger.create({trigger: el, start: 'top 88%', once: true, onEnter: () => count(el, to)}); });
-  $$('.net-stats b[data-count]').forEach(el => { const to = +el.dataset.count; if (!to) return;
+  $$('.net-stats b[data-count]').forEach(el => { const to = +el.dataset.count;
     ScrollTrigger.create({trigger: '.net-stats', start: 'top 85%', once: true, onEnter: () => count(el, to)}); });
 
-  /* gantt */
-  gsap.from('.g-bar', {scaleX: 0, stagger: .12, duration: 1.3, ease, scrollTrigger: {trigger: '#gantt', start: 'top 80%'}});
-
-  /* cta */
-  gsap.fromTo('.cta-bg img', {yPercent: -8, scale: 1.1}, {yPercent: 8, scale: 1, ease: 'none', scrollTrigger: {trigger: '.cta', start: 'top bottom', end: 'bottom top', scrub: true}});
-  gsap.from('.cta-copy > *, .form', {y: 50, autoAlpha: 0, stagger: .12, duration: 1.3, ease, scrollTrigger: {trigger: '.cta', start: 'top 65%'}});
-
   window.addEventListener('load', () => ScrollTrigger.refresh());
+}
+
+if (!scrubbed) {
+  $$('#qDots button').forEach((b, i) => b.addEventListener('click', () => { setQuote(i); G.tLon = quotes[i][3][1] + 8; G.tZoom = 1.5; if (reduce) { G.lon = G.tLon; G.zoom = 1.5; drawGlobe(); } }));
+  if (reduce) { G.zoom = 1.5; G.tZoom = 1.5; G.lon = quotes[0][3][1] + 8; }
+  else { const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { G.tLon = quotes[0][3][1] + 8; G.tZoom = 1.5; } })); io2.observe($('.stories')); }
 }
 }

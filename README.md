@@ -22,9 +22,11 @@ python3 -m http.server 8000
 
 - `index.html` — page structure and copy
 - `styles.css` — design tokens and layout
-- `main.js` — content data, rendering and animations
-- `img/` — placeholder imagery cropped from the style guide moodboard. Replace with licensed, high-resolution assets before launch.
+- `main.js` — content data, the procedural hero dome and clouds, the testimonial globe, and all animations
+- `land.js` — land dot coordinates for the globe
+- `img/` — engraved, hand-drawn style vector illustrations (SVG) generated from the style guide moodboard
 
 ## Notes
 
 - The pilot request form is a front-end preview only; it does not submit anywhere yet.
+- Testimonials are placeholders for layout. Replace them with real feedback from pilot firms before launch.

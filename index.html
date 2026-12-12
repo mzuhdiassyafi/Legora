@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Legora — Supervised AI case operations</title>
-<meta name="claude:search" content="Marketing website for Legora, a supervised AI case operations platform for California personal injury law firms. Visitors scroll through an editorial, Greek and Roman inspired story with marble statues, engravings, serif headlines and royal blue accents, smooth scroll animations, an agent catalog, autonomy levels, a product preview and a pilot request form. Similar to a premium legal-tech landing page.">
+<meta name="claude:search" content="Marketing website for Legora, a supervised AI case operations platform for California personal injury law firms. Visitors scroll through a centered hero under a hand-drawn Roman coffered dome with clouds, engraved vector statues of Athena and Themis, an agent catalog, autonomy levels, a product preview, a rotating dotted globe with testimonials and a pilot request form. Editorial Greek and Roman style with serif headlines, ivory and royal blue, and smooth scroll animation.">
 <meta name="description" content="Legora is a supervised AI case operations platform for California personal injury law firms. Agents do bounded work; attorneys make every decision that matters.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,8 +22,8 @@
       <a href="#platform">Platform</a>
       <a href="#agents">Agents</a>
       <a href="#oversight">Oversight</a>
+      <a href="#stories">Stories</a>
       <a href="#security">Security</a>
-      <a href="#roadmap">Roadmap</a>
     </nav>
     <a class="btn btn-sm" href="#pilot">Request a pilot</a>
   </div>
@@ -33,54 +33,35 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <div class="wrap hero-grid">
+  <div class="hero-stage">
+    <div class="hero-bg" aria-hidden="true">
+      <svg id="dome" class="dome" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg>
+      <svg id="clouds" class="clouds" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="hero-glow"></div>
+    </div>
     <div class="hero-copy">
       <p class="kicker reveal">Supervised AI case operations for California personal injury firms</p>
       <h1 class="display split">A new standard for legal intelligence.</h1>
-      <p class="lede reveal">Legora brings intake, documents, chronologies, tasks and client updates into one workspace. AI agents handle the bounded work. Your attorneys make every decision that matters.</p>
+      <p class="lede reveal">Intake, documents, chronologies, tasks and client updates in one workspace. AI agents handle the bounded work. Your attorneys make every decision that matters.</p>
       <div class="cta-row reveal">
         <a class="btn" href="#pilot">Request a pilot</a>
         <a class="btn btn-ghost" href="#oversight">See how oversight works</a>
       </div>
     </div>
-    <figure class="hero-art" aria-hidden="true">
-      <div class="orb"></div>
-      <div class="arch"><img src="img/athena.jpg" alt="" class="arch-img"></div>
-      <svg class="hero-col" viewBox="0 0 120 520" fill="none" stroke="currentColor" stroke-width="1">
-        <path d="M6 10h108M10 18h100M16 26h88"/>
-        <circle cx="26" cy="40" r="12"/><circle cx="26" cy="40" r="6"/>
-        <circle cx="94" cy="40" r="12"/><circle cx="94" cy="40" r="6"/>
-        <path d="M26 52h68M22 58h76"/>
-        <path d="M30 64v420M40 64v420M50 64v420M60 64v420M70 64v420M80 64v420M90 64v420"/>
-        <path d="M22 484h76M16 492h88M8 502h104M2 512h116"/>
-      </svg>
-      <figcaption class="cap">Athena, wisdom and strategy</figcaption>
-    </figure>
-  </div>
-  <div class="wrap pillars">
-    <div class="pillar reveal"><span class="pi">Attorney-in-the-loop</span><span>Legal content and sensitive messages wait for an attorney.</span></div>
-    <div class="pillar reveal"><span class="pi">Evidence-linked</span><span>Every AI fact cites its document, page and excerpt.</span></div>
-    <div class="pillar reveal"><span class="pi">Bounded by design</span><span>No autonomous filing, signing, advice or settlement.</span></div>
+    <div class="scroll-cue reveal" aria-hidden="true"><span></span>Scroll</div>
   </div>
 </section>
 
 <!-- STATEMENT -->
-<section class="statement" id="platform">
+<section class="statement sec" id="platform">
   <div class="wrap narrow">
-    <p class="label">The problem</p>
+    <p class="label">Why Legora</p>
     <p class="big-words" id="words">Case work is scattered across email, folders, spreadsheets and memory. Legora gathers it into one workspace, where every fact links to its source and every risky action waits for an attorney.</p>
-  </div>
-</section>
-
-<!-- PROBLEMS -->
-<section class="problems">
-  <div class="wrap problems-grid">
-    <div class="problems-head">
-      <h2 class="h2">Personal injury work lives in too many places.</h2>
-      <p class="muted">As volume grows, the cost shows up as missed follow-ups, unowned tasks and summaries nobody can trace.</p>
-      <figure class="etch"><img src="img/colosseum.jpg" alt="Fine-line engraving of a Roman amphitheater" loading="lazy"></figure>
+    <div class="pillars">
+      <div class="pillar rvl"><span class="pi">Attorney-in-the-loop</span><span>Legal content and sensitive messages wait for an attorney.</span></div>
+      <div class="pillar rvl"><span class="pi">Evidence-linked</span><span>Every AI fact cites its document, page and excerpt.</span></div>
+      <div class="pillar rvl"><span class="pi">Bounded by design</span><span>No autonomous filing, signing, advice or settlement.</span></div>
     </div>
-    <ol class="plist" id="plist"></ol>
   </div>
 </section>
 
@@ -95,14 +76,14 @@
       <div class="net-stats">
         <div><b data-count="8">8</b><span>specialised agents</span></div>
         <div><b data-count="5">5</b><span>autonomy levels</span></div>
-        <div><b data-count="0">0</b><span>autonomous legal acts</span></div>
+        <div><b>0</b><span>autonomous legal acts</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- AGENTS -->
-<section class="agents" id="agents">
+<section class="agents sec" id="agents">
   <div class="agents-pin">
     <div class="wrap agents-head">
       <h2 class="h2">Eight agents. Clear limits.</h2>
@@ -119,11 +100,11 @@
 </section>
 
 <!-- SYMBOLS -->
-<section class="symbols" id="oversight">
+<section class="symbols sec" id="oversight">
   <div class="wrap">
     <p class="label">Two principles, two guardians</p>
     <div class="sym">
-      <figure class="sym-img clip"><img src="img/cover.jpg" alt="Marble statue of Athena in a crested helmet against a cobalt circle" loading="lazy"></figure>
+      <figure class="sym-img"><img src="img/athena.svg" alt="Engraved illustration of a marble Athena statue against a cobalt sky" loading="lazy"></figure>
       <div class="sym-copy">
         <p class="sym-name">Athena · wisdom</p>
         <h2 class="h2">Intelligence you can trace.</h2>
@@ -136,7 +117,7 @@
       </div>
     </div>
     <div class="sym sym-r">
-      <figure class="sym-img clip"><img src="img/themis.jpg" alt="Blindfolded marble statue of Themis holding the scales of justice" loading="lazy"></figure>
+      <figure class="sym-img"><img src="img/themis.svg" style="object-position:72% 30%" alt="Engraved illustration of blindfolded Themis holding the scales of justice" loading="lazy"></figure>
       <div class="sym-copy">
         <p class="sym-name">Themis · justice</p>
         <h2 class="h2">Judgment stays human.</h2>
@@ -152,7 +133,7 @@
 </section>
 
 <!-- AUTONOMY -->
-<section class="autonomy">
+<section class="autonomy sec">
   <div class="wrap">
     <div class="split-head">
       <h2 class="h2">Autonomy rises in steps, and stops before the law.</h2>
@@ -163,7 +144,7 @@
 </section>
 
 <!-- PRODUCT -->
-<section class="product">
+<section class="product sec">
   <div class="wrap">
     <div class="split-head">
       <h2 class="h2">The brand can be expressive. The product stays dependable.</h2>
@@ -209,9 +190,9 @@
         </div>
         <aside class="app-rail">
           <small>Agent activity</small>
-          <div class="run"><b>Document Agent</b>Classified 3 files<span class="ok">Done</span></div>
-          <div class="run"><b>Chronology Agent</b>Proposed 2 events<span class="rv">Review</span></div>
-          <div class="run"><b>Medical Records</b>Imaging report<span class="nf">Not found</span></div>
+          <div class="run"><b>Document Agent</b>Classified 3 files<span class="st-ok">Done</span></div>
+          <div class="run"><b>Chronology Agent</b>Proposed 2 events<span class="st-rv">Review</span></div>
+          <div class="run"><b>Medical Records</b>Imaging report<span class="st-nf">Not found</span></div>
           <small>Missing information</small>
           <div class="miss">Imaging report · requested</div>
           <div class="miss">Wage loss statement</div>
@@ -222,30 +203,27 @@
   </div>
 </section>
 
-<!-- LIFECYCLE -->
-<section class="life">
-  <div class="wrap">
-    <div class="split-head">
-      <h2 class="h2">Every agent run follows the same nine steps.</h2>
-      <p class="muted">Bounded plans, approved tools, policy checks and a complete trace, from the first trigger to the final audit entry.</p>
+<!-- TESTIMONIALS / GLOBE -->
+<section class="stories" id="stories">
+  <div class="st-stage">
+    <div class="wrap st-grid">
+      <div class="st-copy">
+        <p class="label">From the field</p>
+        <h2 class="h2">Built with the firms who carry the case.</h2>
+        <div class="quotes" id="quotes"></div>
+        <div class="q-dots" id="qDots"></div>
+        <p class="fine q-note">Placeholder quotes for layout. Replace with real feedback from pilot firms before launch.</p>
+      </div>
+      <div class="globe-wrap">
+        <canvas id="globe" aria-hidden="true"></canvas>
+        <div class="globe-ring" aria-hidden="true"></div>
+      </div>
     </div>
-    <div class="life-line" id="life">
-      <div class="life-bar"><i id="lifeFill"></i></div>
-      <ol id="lifeList"></ol>
-    </div>
-  </div>
-</section>
-
-<!-- ROLES -->
-<section class="roles">
-  <div class="wrap">
-    <h2 class="h2 center">Built around the people who carry the case.</h2>
-    <div class="role-grid" id="roles"></div>
   </div>
 </section>
 
 <!-- SECURITY -->
-<section class="security" id="security">
+<section class="security sec" id="security">
   <div class="wrap sec-grid">
     <div>
       <p class="label light">Security and privacy</p>
@@ -261,32 +239,9 @@
   </div>
 </section>
 
-<!-- TARGETS -->
-<section class="targets">
-  <div class="wrap">
-    <div class="split-head">
-      <h2 class="h2">What a 90-day pilot sets out to prove.</h2>
-      <p class="muted">Initial targets, to be validated with each firm during discovery. These are goals, not results.</p>
-    </div>
-    <div class="t-grid" id="targets"></div>
-  </div>
-</section>
-
-<!-- ROADMAP -->
-<section class="roadmap" id="roadmap">
-  <div class="wrap">
-    <div class="split-head">
-      <h2 class="h2">From discovery to pilot in measured steps.</h2>
-      <p class="muted">Indicative planning estimates in weeks. Integrations, security review and legal validation can change them.</p>
-    </div>
-    <div class="gantt" id="gantt"></div>
-    <div class="phases" id="phases"></div>
-  </div>
-</section>
-
 <!-- CTA -->
-<section class="cta" id="pilot">
-  <div class="cta-bg"><img src="img/garden.jpg" alt="" loading="lazy"></div>
+<section class="cta sec" id="pilot">
+  <div class="cta-bg" aria-hidden="true"><img src="img/garden.svg" alt="" loading="lazy"></div>
   <div class="wrap cta-grid">
     <div class="cta-copy">
       <h2 class="h1">Bring order to every case.</h2>
@@ -314,15 +269,16 @@
       <p class="fine">Modern classical intelligence for personal injury law.</p>
     </div>
     <nav aria-label="Footer">
-      <a href="#platform">Platform</a><a href="#agents">Agents</a><a href="#oversight">Oversight</a><a href="#security">Security</a><a href="#roadmap">Roadmap</a>
+      <a href="#platform">Platform</a><a href="#agents">Agents</a><a href="#oversight">Oversight</a><a href="#stories">Stories</a><a href="#security">Security</a>
     </nav>
-    <p class="fine disc">Legora is a case operations platform and does not provide legal advice. Attorneys remain responsible for legal judgment, strategy and approvals. Product in development; capabilities and targets are subject to validation. © 2026 Legora.</p>
+    <p class="fine disc">Legora is a case operations platform and does not provide legal advice. Attorneys remain responsible for legal judgment, strategy and approvals. Product in development; capabilities are subject to validation. © 2026 Legora.</p>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="land.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
