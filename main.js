@@ -72,69 +72,6 @@ const quotes = [
   ['Our paralegals spend their time on the client again, not on chasing paperwork between five different tools.', 'Practice manager', 'Compensation law firm · Sydney', [-33.87,151.21]],
 ];
 
-/* ---------- hero dome (procedural line drawing) ---------- */
-const svgNS = 'http://www.w3.org/2000/svg';
-const rnd = (() => { let x = 7; return () => (x = (x * 16807) % 2147483647) / 2147483647; })();
-const wob = (v, a = 1.2) => v + (rnd() - .5) * a;
-const P = (cx, cy, r, t) => [cx + Math.cos(t) * r, cy + Math.sin(t) * r];
-function drawDome() {
-  const cx = 800, cy = 500, N = 28, R0 = 250, q = 1.3, rings = 7;
-  const radii = Array.from({length: rings + 1}, (_, k) => R0 * Math.pow(q, k));
-  let d = '', h = '';
-  const quad = (pts) => 'M' + pts.map(p => wob(p[0]).toFixed(1) + ' ' + wob(p[1]).toFixed(1)).join('L') + 'Z';
-  for (let k = 0; k < rings; k++) {
-    const r1 = radii[k], r2 = radii[k + 1];
-    for (let i = 0; i < N; i++) {
-      const t1 = i / N * Math.PI * 2, t2 = (i + 1) / N * Math.PI * 2;
-      for (let s = 0; s < 3; s++) {
-        const f = .1 + s * .11, rr1 = r1 + (r2 - r1) * f, rr2 = r2 - (r2 - r1) * f * .8, dt = (t2 - t1) * f;
-        d += quad([P(cx, cy, rr1, t1 + dt), P(cx, cy, rr1, t2 - dt), P(cx, cy, rr2, t2 - dt), P(cx, cy, rr2, t1 + dt)]);
-        if (s === 0) {
-          // shading hatch on one side of the recess
-          for (let j = 1; j < 6; j++) {
-            const u = j / 6, ra = rr1 + (rr2 - rr1) * u;
-            const a = P(cx, cy, ra, t1 + dt), b = P(cx, cy, ra + (r2 - r1) * .05, t1 + dt + (t2 - t1) * .1);
-            h += `M${wob(a[0],.8).toFixed(1)} ${wob(a[1],.8).toFixed(1)}L${wob(b[0],.8).toFixed(1)} ${wob(b[1],.8).toFixed(1)}`;
-          }
-        }
-      }
-    }
-  }
-  let rings2 = '';
-  [R0 * .97, R0 * .9, R0 * .86].forEach(r => { rings2 += `<circle cx="${cx}" cy="${cy}" r="${r}"/>`; });
-  $('#dome').innerHTML = `<g fill="none" stroke="currentColor" stroke-linecap="round"><path d="${d}" stroke-width="1.1"/><path d="${h}" stroke-width=".9" opacity=".8"/><g stroke-width="1.4">${rings2}</g></g>`;
-}
-function drawClouds() {
-  const clusters = [
-    [180, 140, 1.25, 0], [1430, 120, 1.15, 1], [130, 860, 1.2, 2], [1470, 880, 1.3, 3],
-    [520, 70, .7, 4], [1080, 950, .8, 5], [40, 480, .9, 6], [1560, 470, .85, 7],
-  ];
-  let out = '';
-  clusters.forEach(([x, y, s, seed], ci) => {
-    const n = 7 + (seed % 3);
-    const bubbles = [];
-    for (let i = 0; i < n; i++) {
-      const a = i / n * Math.PI * 2 + seed;
-      const r = (52 + rnd() * 60) * s;
-      bubbles.push([x + Math.cos(a) * 120 * s * (.6 + rnd() * .6), y + Math.sin(a) * 70 * s * (.6 + rnd() * .6), r]);
-    }
-    bubbles.push([x, y, 92 * s]);
-    const st = bubbles.map(b => `<circle cx="${b[0].toFixed(0)}" cy="${b[1].toFixed(0)}" r="${b[2].toFixed(0)}"/>`).join('');
-    let hatch = '';
-    bubbles.forEach(b => {
-      for (let j = 0; j < 4; j++) {
-        const rr = b[2] * (.92 - j * .1), a1 = .35 + j * .08, a2 = 2.6 - j * .1;
-        const p1 = [b[0] + Math.cos(a1) * rr, b[1] + Math.sin(a1) * rr], p2 = [b[0] + Math.cos(a2) * rr, b[1] + Math.sin(a2) * rr];
-        hatch += `M${p1[0].toFixed(0)} ${p1[1].toFixed(0)}A${rr.toFixed(0)} ${rr.toFixed(0)} 0 0 1 ${p2[0].toFixed(0)} ${p2[1].toFixed(0)}`;
-      }
-    });
-    out += `<g class="cl" data-i="${ci}"><g stroke="#9AA5AE" stroke-width="2.6" fill="none">${st}</g><g fill="#FBFAF7">${st}</g><path d="${hatch}" fill="none" stroke="#B4BEC6" stroke-width="1"/></g>`;
-  });
-  $('#clouds').innerHTML = out;
-}
-drawDome(); drawClouds();
-
-
 /* ---------- render ---------- */
 $('#track').innerHTML = agents.map((a, i) => `
 <article class="ag">
@@ -330,22 +267,28 @@ if (!reduce && hasGsap) {
   /* hero intro */
   $$('.hero .split .hl').forEach(el => splitWords(el, 'line'));
   const intro = gsap.timeline({defaults: {ease}});
-  intro.from('#dome', {scale: 1.25, rotate: -8, autoAlpha: 0, duration: 2.6}, 0)
-       .from('#clouds .cl', {scale: .6, autoAlpha: 0, duration: 2.2, stagger: .06, transformOrigin: '50% 50%'}, .1)
-       .from('.hero .line > span', {yPercent: 110, duration: 1.4, stagger: .07}, .35)
-       .from('.hero .reveal', {y: 24, autoAlpha: 0, duration: 1.2, stagger: .1}, .75);
+  intro.fromTo('.sky img', {scale: 1.18}, {scale: 1.03, duration: 3, ease: 'power3.out'}, 0)
+       .fromTo('.statues img', {scale: 1.35, autoAlpha: 0}, {scale: 1, autoAlpha: 1, duration: 2.6, ease: 'power3.out'}, 0)
+       .from('.hero .line > span', {yPercent: 110, duration: 1.4, stagger: .07}, .5)
+       .from('.hero .reveal', {y: 24, autoAlpha: 0, duration: 1.2, stagger: .1}, .9);
 
-  /* hero pinned ascent: dome turns and opens, clouds part */
-  const heroTl = gsap.timeline({scrollTrigger: {trigger: '.hero', start: 'top top', end: '+=90%', scrub: 1.2, pin: '.hero-stage', anticipatePin: 1}});
-  heroTl.to('#dome', {scale: 1.45, rotate: 14, ease: 'none'}, 0)
-        .to('#clouds', {scale: 1.4, ease: 'none'}, 0)
-        .to('.hero-glow', {scale: 1.6, ease: 'none'}, 0)
-        .to('.hero-copy', {y: -90, autoAlpha: 0, ease: 'power1.in'}, .15)
+  /* hero: pinned zoom-in parallax. Only the image layers zoom; statues (front) faster than sky (back) */
+  const heroTl = gsap.timeline({scrollTrigger: {trigger: '.hero', start: 'top top', end: '+=110%', scrub: 1.2, pin: '.hero-stage', anticipatePin: 1}});
+  heroTl.to('.layer.sky', {scale: 1.28, ease: 'none'}, 0)
+        .to('.layer.statues', {scale: 1.7, ease: 'none'}, 0)
+        .to('.hero-glow', {opacity: .5, ease: 'none'}, 0)
+        .to('.hero-copy', {y: -70, autoAlpha: 0, ease: 'power1.in', duration: .5}, .35)
         .to('.scroll-cue', {autoAlpha: 0, duration: .1}, 0);
-  $$('#clouds .cl').forEach((g, i) => {
-    const bb = {x: [180, 1430, 130, 1470, 520, 1080, 40, 1560][i] - 800, y: [140, 120, 860, 880, 70, 950, 480, 470][i] - 500};
-    heroTl.to(g, {x: bb.x * .22, y: bb.y * .22, ease: 'none'}, 0);
-  });
+
+  /* subtle pointer depth between the two layers */
+  if (window.matchMedia('(pointer: fine)').matches) {
+    const sx = gsap.quickTo('.sky img', 'x', {duration: 1.4, ease: 'power3.out'}), sy = gsap.quickTo('.sky img', 'y', {duration: 1.4, ease: 'power3.out'});
+    const fx = gsap.quickTo('.statues img', 'x', {duration: 1.2, ease: 'power3.out'}), fy = gsap.quickTo('.statues img', 'y', {duration: 1.2, ease: 'power3.out'});
+    $('.hero').addEventListener('pointermove', e => {
+      const nx = e.clientX / window.innerWidth - .5, ny = e.clientY / window.innerHeight - .5;
+      sx(nx * -10); sy(ny * -8); fx(nx * -26); fy(ny * -18);
+    });
+  }
 
   /* statement words */
   const words = $('#words'); splitWords(words, 'w');
