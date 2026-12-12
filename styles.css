@@ -49,12 +49,12 @@ ul,ol{padding:0;list-style:none}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
 
 /* nav */
-.nav{position:fixed;top:16px;left:50%;z-index:50;width:min(980px,calc(100% - 32px));transform:translateX(-50%);border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 0 0 1px rgba(41,41,41,.06),0 10px 30px -12px rgba(23,44,66,.28);transition:background .4s,box-shadow .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.nav{position:fixed;top:16px;left:50%;z-index:50;width:min(720px,calc(100% - 32px));transform:translateX(-50%);border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 0 0 1px rgba(41,41,41,.06),0 10px 30px -12px rgba(23,44,66,.28);transition:background .4s,box-shadow .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
 .nav.solid{background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(41,41,41,.07),0 12px 34px -14px rgba(23,44,66,.32)}
 .nav.hide{transform:translate(-50%,calc(-100% - 24px))}
 .nav-in.wrap{max-width:none;padding:0 8px 0 10px;margin:0}
 .nav .btn-sm{min-height:40px;padding:0 18px;font-size:14px}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:58px;gap:20px;padding:0 8px 0 10px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:54px;gap:16px;padding:0 8px 0 10px}
 .logo{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:999px;color:var(--char);text-decoration:none;transition:background .25s}
 .logo:hover{background:rgba(41,41,41,.06)}
 .logo svg{width:24px;height:24px;display:block}
@@ -309,3 +309,4 @@ ul,ol{padding:0;list-style:none}
 @media(max-width:600px){.hl{display:inline}}
 .st-in{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end}
 .layer.statues img{width:max(100%,calc(200svh - 140px));height:auto;max-width:none;flex:none;object-fit:initial}
+.layer.statues img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 110px);mask-image:linear-gradient(180deg,transparent 0,#000 110px)}
