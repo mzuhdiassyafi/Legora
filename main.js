@@ -268,7 +268,7 @@ if (!reduce && hasGsap) {
   $$('.hero .split .hl').forEach(el => splitWords(el, 'line'));
   const intro = gsap.timeline({defaults: {ease}});
   intro.fromTo('.sky img', {scale: 1.18}, {scale: 1.03, duration: 3, ease: 'power3.out'}, 0)
-       .fromTo('.statues img', {scale: 1.35, autoAlpha: 0}, {scale: 1, autoAlpha: 1, duration: 2.6, ease: 'power3.out'}, 0)
+       .fromTo('.st-in', {scale: 1.35, autoAlpha: 0}, {scale: 1, autoAlpha: 1, duration: 2.6, ease: 'power3.out'}, 0)
        .from('.hero .line > span', {yPercent: 110, duration: 1.4, stagger: .07}, .5)
        .from('.hero .reveal', {y: 24, autoAlpha: 0, duration: 1.2, stagger: .1}, .9);
 
@@ -283,7 +283,7 @@ if (!reduce && hasGsap) {
   /* subtle pointer depth between the two layers */
   if (window.matchMedia('(pointer: fine)').matches) {
     const sx = gsap.quickTo('.sky img', 'x', {duration: 1.4, ease: 'power3.out'}), sy = gsap.quickTo('.sky img', 'y', {duration: 1.4, ease: 'power3.out'});
-    const fx = gsap.quickTo('.statues img', 'x', {duration: 1.2, ease: 'power3.out'}), fy = gsap.quickTo('.statues img', 'y', {duration: 1.2, ease: 'power3.out'});
+    const fx = gsap.quickTo('.st-in', 'x', {duration: 1.2, ease: 'power3.out'}), fy = gsap.quickTo('.st-in', 'y', {duration: 1.2, ease: 'power3.out'});
     $('.hero').addEventListener('pointermove', e => {
       const nx = e.clientX / window.innerWidth - .5, ny = e.clientY / window.innerHeight - .5;
       sx(nx * -10); sy(ny * -8); fx(nx * -26); fy(ny * -18);
