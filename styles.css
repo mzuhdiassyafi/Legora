@@ -300,10 +300,5 @@ ul,ol{padding:0;list-style:none}
 .lvl b,.lv,.net-stats b,.display,.h1,.h2,.ag-n{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 .hl{display:block}
 @media(max-width:600px){.hl{display:inline}}
-.layer.statues img{position:absolute;left:0;width:100%;height:auto;object-fit:initial}
-.st-top{top:0}.st-bot{bottom:0}
-.st-mid{position:absolute;left:0;right:0;top:calc(100vw*420/1774 - 2px);bottom:calc(100vw*467/1774 - 2px);background:url(img/hero-statues-mid.webp) 0 0/100% 100% no-repeat}
-@media(max-aspect-ratio:2/1) and (min-width:901px){.st-mid{display:block}}
-@media(min-aspect-ratio:2/1){.st-mid{display:none}}
-@media(max-width:900px){.layer.statues img{width:auto;height:46%;max-width:none}.st-top{left:50%!important;transform:translateX(-50%)}.st-bot{left:50%!important;transform:translateX(-50%)}.st-mid{display:none}}
-.st-in{position:absolute;inset:0}
+.st-in{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end}
+.layer.statues img{width:max(100%,calc(200svh - 140px));height:auto;max-width:none;flex:none;object-fit:initial}
