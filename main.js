@@ -65,9 +65,11 @@ const wallItems = [
 ];
 
 const quotes = [
-  ['Every fact in the chronology points back to a page. Our attorneys stopped re-checking summaries line by line.', 'Managing attorney', 'Personal injury firm · Los Angeles', [34.05,-118.24]],
-  ['The approval queue is the first thing I open. I see what needs me, why, and what the agent used to get there.', 'Case attorney', 'Personal injury firm · San Diego', [32.72,-117.16]],
-  ['Records requests used to live in a spreadsheet. Now missing documents surface on their own, with an owner.', 'Case manager', 'Personal injury firm · San Francisco', [37.77,-122.42]],
+  ['Every fact in the chronology points back to a page. Our attorneys stopped re-checking summaries line by line.', 'Managing attorney', 'Personal injury practice · New York', [40.71,-74.01]],
+  ['The approval queue is the first thing I open. I see what needs me, why, and what the agent used to get there.', 'Case attorney', 'Litigation firm · Los Angeles', [34.05,-118.24]],
+  ['Records requests used to live in a spreadsheet. Now missing documents surface on their own, with an owner.', 'Head of legal operations', 'Claims practice · London', [51.51,-0.13]],
+  ['What won our partners over was the audit trail. Every agent run shows its sources, its limits and who signed off.', 'Partner', 'Insurance law firm · Shanghai', [31.23,121.47]],
+  ['Our paralegals spend their time on the client again, not on chasing paperwork between five different tools.', 'Practice manager', 'Compensation law firm · Sydney', [-33.87,151.21]],
 ];
 
 /* ---------- hero dome (procedural line drawing) ---------- */
@@ -279,6 +281,7 @@ function tickGlobe(now) {
   const dt = Math.min(.05, (now - (lastT || now)) / 1000); lastT = now; G.t += dt;
   if (G.tLon === null) G.lon -= dt * 6; else G.lon += angDiff(G.lon, G.tLon) * Math.min(1, dt * 3);
   G.zoom += (G.tZoom - G.zoom) * Math.min(1, dt * 3);
+  if (G.tLat !== undefined) G.lat += (G.tLat - G.lat) * Math.min(1, dt * 2.5);
   drawGlobe(); requestAnimationFrame(tickGlobe);
 }
 const setQuote = i => {
@@ -326,7 +329,7 @@ if (!reduce && hasGsap) {
   };
 
   /* hero intro */
-  const h1 = $('.hero .split'); splitWords(h1, 'line');
+  $$('.hero .split .hl').forEach(el => splitWords(el, 'line'));
   const intro = gsap.timeline({defaults: {ease}});
   intro.from('#dome', {scale: 1.25, rotate: -8, autoAlpha: 0, duration: 2.6}, 0)
        .from('#clouds .cl', {scale: .6, autoAlpha: 0, duration: 2.2, stagger: .06, transformOrigin: '50% 50%'}, .1)
@@ -395,16 +398,16 @@ if (!reduce && hasGsap) {
 
   /* stories: pinned, globe flies to California then steps through quotes */
   scrubbed = true;
-  ScrollTrigger.create({trigger: '.stories', start: 'top top', end: '+=180%', pin: '.st-stage', scrub: true, anticipatePin: 1,
+  ScrollTrigger.create({trigger: '.stories', start: 'top top', end: '+=320%', pin: '.st-stage', scrub: true, anticipatePin: 1,
     onUpdate: st => {
       const p = st.progress;
       const i = Math.min(quotes.length - 1, Math.floor(p * quotes.length * .999));
       const lonC = quotes[i][3][1] + 8;
-      G.tLon = p < .2 ? 40 + (lonC - 40) * (p / .2) : lonC;
-      G.tZoom = 1 + Math.min(1, p / .2) * .35;
+      G.tLon = lonC; G.tLat = Math.max(-20, Math.min(40, quotes[i][3][0] * .6));
+      G.tZoom = 1 + Math.min(1, p / .12) * .3;
       setQuote(i);
     },
-    onLeaveBack: () => { G.tLon = null; G.tZoom = 1; }});
+    onLeaveBack: () => { G.tLon = null; G.tZoom = 1; G.tLat = 22; }});
   gsap.from('.globe-wrap', {scale: .85, autoAlpha: 0, duration: 1.6, ease, scrollTrigger: {trigger: '.stories', start: 'top 70%'}});
   $$('#qDots button').forEach((b, i) => b.addEventListener('click', () => {
     const st = ScrollTrigger.getAll().find(t => t.pin === $('.st-stage'));
