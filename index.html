@@ -15,7 +15,24 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
+<header class="hnav" id="hnav">
+  <a class="hlogo" href="#top" aria-label="Legora home"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128.005 191.173C128.448 156.208 156.93 128 192 128V64H128C128 99.346 99.346 128 64 128V192H128L128.005 191.173ZM192 256H64C28.654 256 0 227.346 0 192V64H64V0H192C227.346 0 256 28.654 256 64V192H192V256Z"/></svg><span>legora</span></a>
+  <div class="hmenu">
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel"><span class="mi" aria-hidden="true"><i></i><i></i></span><span class="ml">Menu</span></button>
+    <div class="menu-panel" id="menuPanel" hidden>
+      <nav aria-label="Menu">
+        <a href="#platform"><span>Platform</span><small>01</small></a>
+        <a href="#agents"><span>Agents</span><small>02</small></a>
+        <a href="#oversight"><span>Oversight</span><small>03</small></a>
+        <a href="#stories"><span>Stories</span><small>04</small></a>
+        <a href="#security"><span>Security</span><small>05</small></a>
+      </nav>
+      <a class="btn" href="#pilot">Request a pilot</a>
+    </div>
+  </div>
+</header>
+
+<header class="nav off" id="nav">
   <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="Legora home"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128.005 191.173C128.448 156.208 156.93 128 192 128V64H128C128 99.346 99.346 128 64 128V192H128L128.005 191.173ZM192 256H64C28.654 256 0 227.346 0 192V64H64V0H192C227.346 0 256 28.654 256 64V192H192V256Z"/></svg></a>
     <nav aria-label="Primary">

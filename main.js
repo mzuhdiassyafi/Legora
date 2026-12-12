@@ -137,13 +137,24 @@ tw.tabIndex = 0;
 
 /* nav state */
 const nav = $('#nav'); let lastY = 0;
+const hnav = $('#hnav'), menuBtn = $('#menuBtn'), menuPanel = $('#menuPanel');
+const closeMenu = () => { if (menuPanel.hidden) return; menuPanel.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); };
+menuBtn.addEventListener('click', e => { e.stopPropagation(); const open = menuPanel.hidden; menuPanel.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); if (open) menuPanel.querySelector('a').focus({preventScroll: true}); });
+menuPanel.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+document.addEventListener('click', e => { if (!e.target.closest('.hmenu')) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menuPanel.hidden) { closeMenu(); menuBtn.focus(); } });
 const onScroll = y => {
+  const inHero = y < window.innerHeight * .45;
+  hnav.classList.toggle('off', !inHero);
+  nav.classList.toggle('off', inHero);
+  if (!inHero) closeMenu();
   nav.classList.toggle('solid', y > 30);
   nav.classList.toggle('hide', y > 400 && y > lastY + 2);
   if (y < lastY - 2) nav.classList.remove('hide');
   lastY = y;
 };
 window.addEventListener('scroll', () => onScroll(window.scrollY), {passive: true});
+onScroll(window.scrollY);
 
 /* ---------- globe ---------- */
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

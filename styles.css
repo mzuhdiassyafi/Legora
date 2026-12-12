@@ -310,3 +310,30 @@ ul,ol{padding:0;list-style:none}
 .st-in{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end}
 .layer.statues img{width:max(100%,calc(200svh - 140px));height:auto;max-width:none;flex:none;object-fit:initial}
 .layer.statues img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 110px);mask-image:linear-gradient(180deg,transparent 0,#000 110px)}
+
+/* hero nav */
+.nav.off{opacity:0;pointer-events:none;transform:translate(-50%,calc(-100% - 24px))}
+.nav{transition:background .4s,box-shadow .4s,opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1)}
+.hnav{position:fixed;top:0;left:0;right:0;z-index:51;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,3vw,40px);transition:opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1)}
+.hnav.off{opacity:0;transform:translateY(-24px);pointer-events:none}
+.hlogo{display:inline-flex;align-items:center;gap:10px;color:var(--char);text-decoration:none}
+.hlogo svg{width:28px;height:28px}
+.hlogo span{font:500 30px/1 var(--serif);letter-spacing:-.01em;margin-top:-3px}
+.hmenu{position:relative}
+.menu-btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--char);color:#fff;font:500 14px var(--sans);cursor:pointer;transition:background .25s}
+.menu-btn:hover{background:#000}
+.mi{position:relative;width:16px;height:10px}
+.mi i{position:absolute;left:0;right:0;height:1.5px;background:currentColor;border-radius:2px;transition:transform .35s cubic-bezier(.2,.7,.2,1),top .35s}
+.mi i:first-child{top:1px}.mi i:last-child{top:7.5px}
+.menu-btn[aria-expanded="true"] .mi i:first-child{top:4.25px;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] .mi i:last-child{top:4.25px;transform:rotate(-45deg)}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:300px;padding:12px;border-radius:24px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 0 1px rgba(41,41,41,.06),0 24px 50px -20px rgba(23,44,66,.4);transform-origin:top right;animation:menuIn .35s cubic-bezier(.2,.7,.2,1)}
+.menu-panel[hidden]{display:none}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.menu-panel nav{display:grid}
+.menu-panel nav a{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;border-radius:14px;text-decoration:none;color:var(--char);transition:background .2s}
+.menu-panel nav a:hover{background:rgba(41,41,41,.05)}
+.menu-panel nav a span{font:400 26px/1.1 var(--serif)}
+.menu-panel nav a small{font-size:12px;color:var(--ink2)}
+.menu-panel .btn{width:100%;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.menu-panel{animation:none}}
