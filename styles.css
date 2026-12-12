@@ -314,9 +314,9 @@ ul,ol{padding:0;list-style:none}
 /* hero nav */
 .nav.off{opacity:0;pointer-events:none;transform:translate(-50%,calc(-100% - 24px))}
 .nav{transition:background .4s,box-shadow .4s,opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1)}
-.hnav{position:fixed;top:0;left:0;right:0;z-index:51;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,3vw,40px);transition:opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1)}
+.hnav{position:fixed;top:0;left:0;right:0;z-index:51;display:flex;align-items:center;justify-content:flex-end;padding:22px clamp(20px,3vw,40px);transition:opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1)}
 .hnav.off{opacity:0;transform:translateY(-24px);pointer-events:none}
-.hlogo{display:inline-flex;align-items:center;gap:10px;color:var(--char);text-decoration:none}
+.hlogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;color:var(--char);text-decoration:none}
 .hlogo svg{width:28px;height:28px}
 .hlogo span{font:500 30px/1 var(--serif);letter-spacing:-.01em;margin-top:-3px}
 .hmenu{position:relative}
