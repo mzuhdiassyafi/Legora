@@ -70,7 +70,7 @@ ul,ol{padding:0;list-style:none}
 
 /* hero */
 .hero{position:relative;background:var(--ivory)}
-.hero-stage{position:relative;height:100svh;min-height:680px;overflow:hidden;display:grid;place-items:center;text-align:center}
+.hero-stage{position:relative;height:min(100svh,50vw);min-height:600px;overflow:hidden;display:grid;place-items:center;text-align:center}
 .hero-bg{position:absolute;inset:0}
 .layer{position:absolute;inset:0;will-change:transform}
 .layer img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
@@ -300,3 +300,4 @@ ul,ol{padding:0;list-style:none}
 .lvl b,.lv,.net-stats b,.display,.h1,.h2,.ag-n{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 .hl{display:block}
 @media(max-width:600px){.hl{display:inline}}
+@media(max-width:900px){.hero-stage{height:100svh;min-height:640px}}
